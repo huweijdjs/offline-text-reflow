@@ -1,8 +1,0 @@
-== DELETE repo ==
-{
-  "message": "Resource not accessible by integration",
-  "documentation_url": "https://docs.github.com/rest/repos/repos#delete-a-repository",
-  "status": "403"
-}
-
-HTTP=403
