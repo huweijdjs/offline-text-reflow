@@ -1,0 +1,24 @@
+name: restore-offline-tool
+on:
+  push:
+    paths:
+      - restore-trigger.txt
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore previous content
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout 2096601e4936c9802ba8a8a6f6c171e46162c9db -- LICENSE README.md offline-text-reflow.html
+          git rm -rf .github
+          git rm -f restore-trigger.txt
+          git commit -m "revert: 按主人要求恢复离线文字重排工具（内容恢复至 2096601）"
+          git push origin HEAD:main
